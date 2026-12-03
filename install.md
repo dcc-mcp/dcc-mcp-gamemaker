@@ -13,7 +13,7 @@ The canonical copy of this document is
 | Python | 3.9 or newer | The adapter package itself |
 | Node.js | **24 or newer** | `gm-cli` declares `engines.node >= 24`; older runtimes fail inside the bundle with an opaque syntax error |
 | gm-cli | 2.4.1 or newer | The supported automation surface |
-| dcc-mcp-core | 0.20.36 or newer | Server, gateway, and Install SOP contract |
+| dcc-mcp-core | 0.22.2 or newer | Server, gateway, and Install SOP contract |
 | GameMaker | Not required | `gm-cli` runs with a guest licence; no paid seat needed |
 
 ### Node is the one that catches people out
