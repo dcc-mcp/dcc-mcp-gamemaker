@@ -54,24 +54,43 @@ rest of the DCC-MCP host matrix.
 - **Node.js 24 or newer** — `gm-cli` declares `engines.node >= 24`
 - **gm-cli** — `npm install -g @gamemaker/gm-cli` (2.4.1 or newer), or let the
   adapter fetch it on demand via `npx`
-- **dcc-mcp-core** 0.20.36 or newer
+- **dcc-mcp-core** 0.22.2 or newer
 
 No paid GameMaker seat is required: `gm-cli` runs with a guest licence.
 
-## Install
+## Install and enable
+
+`dccmcp` (also available as `dcc-mcp-cli`) is the standard control path for
+shell-capable agents. Install or update the official CLI first:
 
 ```bash
-python -m pip install dcc-mcp-gamemaker
+# Linux/macOS
+curl -fsSL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.sh | sh
+
+# Windows PowerShell
+powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.ps1 | iex"
 ```
 
-Then confirm the toolchain resolves:
+Keep the CLI current and install this adapter through its marketplace:
 
 ```bash
+dcc-mcp-cli update check
+dcc-mcp-cli update apply
+dcc-mcp-cli marketplace add dcc-mcp/dcc-mcp-gamemaker
+dcc-mcp-cli marketplace install dcc-mcp-gamemaker
+```
+
+`update apply` stages the next CLI launch; it does not update an already
+running gateway server. Then confirm the toolchain resolves:
+
+```bash
+dcc-mcp-cli dcc-types
 dcc-mcp-gamemaker doctor --json
 ```
 
-See [`install.md`](install.md) for the full lifecycle, the environment
-variables, and what each failure code means.
+See [`install.md`](install.md) for the full lifecycle, environment variables,
+and failure codes. Installing the Python package with `pip` is a development
+fallback for contributors working from source, not the standard agent path.
 
 ## Pointing at a project
 
@@ -99,7 +118,9 @@ dcc-mcp-cli describe <tool-slug>
 dcc-mcp-cli call <tool-slug> --json '{"key":"value"}'
 ```
 
-## Development
+## Development fallback
+
+Contributors working from a source checkout can use the Python package path:
 
 ```bash
 python -m pip install -e ".[test]"          # editable install with the test extra

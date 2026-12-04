@@ -13,7 +13,7 @@ The canonical copy of this document is
 | Python | 3.9 or newer | The adapter package itself |
 | Node.js | **24 or newer** | `gm-cli` declares `engines.node >= 24`; older runtimes fail inside the bundle with an opaque syntax error |
 | gm-cli | 2.4.1 or newer | The supported automation surface |
-| dcc-mcp-core | 0.20.36 or newer | Server, gateway, and Install SOP contract |
+| dcc-mcp-core | 0.22.2 or newer | Server, gateway, and Install SOP contract |
 | GameMaker | Not required | `gm-cli` runs with a guest licence; no paid seat needed |
 
 ### Node is the one that catches people out
@@ -42,8 +42,18 @@ node --version   # must print v24 or newer
 
 ## Agent quick path
 
+Shell-capable agents should install the official CLI, install this adapter
+from its marketplace, and install the vendor CLI:
+
 ```bash
-python -m pip install dcc-mcp-gamemaker
+# Linux/macOS
+curl -fsSL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.sh | sh
+
+# Windows PowerShell
+powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.ps1 | iex"
+
+dcc-mcp-cli marketplace add dcc-mcp/dcc-mcp-gamemaker
+dcc-mcp-cli marketplace install dcc-mcp-gamemaker
 npm install -g @gamemaker/gm-cli
 
 export DCC_MCP_GAMEMAKER_PROJECT=/path/to/Game/Game.yyp
@@ -52,7 +62,10 @@ dcc-mcp-gamemaker doctor --json
 
 An exit code of `0` with `"status": "ok"` means the adapter is directly usable.
 
-## Manual path
+## Development fallback
+
+The manual Python package path is for contributors and local source checks,
+not the standard agent installation path.
 
 1. Install Node.js 24 or newer (see above).
 2. Install the vendor CLI:

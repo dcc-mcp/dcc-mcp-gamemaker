@@ -6,7 +6,7 @@ description: >-
   a GameMaker project as sprites, or to change resource properties in bulk.
   Load gamemaker-project first to learn the resource names you need.
 license: MIT
-compatibility: "Python 3.9+; Node.js 24+; gm-cli (@gamemaker/gm-cli) 2.4.1+; dcc-mcp-core 0.20.36+"
+compatibility: "Python 3.9+; Node.js 24+; gm-cli (@gamemaker/gm-cli) 2.4.1+; dcc-mcp-core 0.22.2+"
 allowed-tools: "python"
 metadata:
   dcc-mcp:

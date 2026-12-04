@@ -8,9 +8,11 @@
 
 ## Build & test
 
-There is no `justfile` or `vx.toml` in this repo — use the commands CI runs:
+Use the repository's `justfile` and pinned VX toolchain, then the commands CI
+runs:
 
 ```bash
+just toolchain-ci
 python -m pip install -e ".[test]"          # editable install with the test extra
 python -m pytest -m "not gamemaker"         # host-free suite (default local run)
 python -m pytest tests/test_doctor.py -q    # Install SOP contract smoke
@@ -25,7 +27,7 @@ build, and distribution gates — CI uses `test` for the pytest matrix and `dev`
 for lint plus packaging.
 
 - **Python:** `>=3.9`. The CI matrix covers 3.9 and 3.12.
-- **Core pin:** `dcc-mcp-core>=0.20.36,<1.0.0`. Do not widen or lower this
+- **Core pin:** `dcc-mcp-core>=0.22.2,<1.0.0`. Do not widen or lower this
   without running `tests/test_doctor.py`.
 
 ### Real-host lanes (gated, not run by default)
