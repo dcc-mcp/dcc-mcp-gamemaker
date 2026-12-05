@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/dcc-mcp/dcc-mcp-gamemaker/compare/v0.1.0...v0.1.1) (2026-12-05)
+
+
+### Bug Fixes
+
+* require dcc-mcp-core 0.22.2 for the shared registry ([#5](https://github.com/dcc-mcp/dcc-mcp-gamemaker/issues/5)) ([9770945](https://github.com/dcc-mcp/dcc-mcp-gamemaker/commit/97709458c00d758727e9b9a7a0b29c21ad68eca3))
+
 ## 0.1.0 (2026-10-13)
 
 ### Features

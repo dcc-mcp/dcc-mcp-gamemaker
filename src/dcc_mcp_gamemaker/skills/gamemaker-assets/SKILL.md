@@ -12,7 +12,7 @@ metadata:
   dcc-mcp:
     dcc: gamemaker
     layer: domain
-    version: "0.1.0"  # x-release-please-version
+    version: "0.1.1"  # x-release-please-version
     tags: [gamemaker, assets, sprite, import, create, delete, dcc-mcp]
     search-hint: >-
       GameMaker create resource import sprite frame addframe delete assets
