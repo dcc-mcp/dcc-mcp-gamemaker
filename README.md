@@ -54,7 +54,7 @@ rest of the DCC-MCP host matrix.
 - **Node.js 24 or newer** — `gm-cli` declares `engines.node >= 24`
 - **gm-cli** — `npm install -g @gamemaker/gm-cli` (2.4.1 or newer), or let the
   adapter fetch it on demand via `npx`
-- **dcc-mcp-core** 0.20.36 or newer
+- **dcc-mcp-core** 0.22.2 or newer
 
 No paid GameMaker seat is required: `gm-cli` runs with a guest licence.
 
