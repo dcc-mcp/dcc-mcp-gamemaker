@@ -12,7 +12,7 @@ metadata:
   dcc-mcp:
     dcc: gamemaker
     layer: domain
-    version: "0.1.0"  # x-release-please-version
+    version: "0.1.1"  # x-release-please-version
     tags: [gamemaker, project, resources, inspect, gml]
     search-hint: >-
       GameMaker project resources list inspect properties status yyp gm-cli
