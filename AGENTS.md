@@ -8,9 +8,11 @@
 
 ## Build & test
 
-There is no `justfile` or `vx.toml` in this repo — use the commands CI runs:
+Use the repository's `justfile` and pinned VX toolchain, then the commands CI
+runs:
 
 ```bash
+just toolchain-ci
 python -m pip install -e ".[test]"          # editable install with the test extra
 python -m pytest -m "not gamemaker"         # host-free suite (default local run)
 python -m pytest tests/test_doctor.py -q    # Install SOP contract smoke
