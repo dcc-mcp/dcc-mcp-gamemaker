@@ -68,20 +68,43 @@ rest of the DCC-MCP host matrix.
 
 No paid GameMaker seat is required: `gm-cli` runs with a guest licence.
 
-## Install
+## Install and enable
+
+`dccmcp` (also available as `dcc-mcp-cli`) is the standard control path for
+shell-capable agents. Install or update the official CLI first:
 
 ```bash
-python -m pip install dcc-mcp-gamemaker
+# Linux/macOS
+curl -fsSL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.sh | sh
+
+# Windows PowerShell
+powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.ps1 | iex"
 ```
 
-Then confirm the toolchain resolves:
+If the Unix installer's install directory is not already on `PATH`, add the
+`export` line it prints to your shell profile. On Windows, open a new terminal
+so the user `PATH` update from the installer takes effect before continuing.
+
+Keep the CLI current and install this adapter through its marketplace:
 
 ```bash
+dcc-mcp-cli update check
+dcc-mcp-cli update apply
+dcc-mcp-cli marketplace add dcc-mcp/dcc-mcp-gamemaker
+dcc-mcp-cli marketplace install dcc-mcp-gamemaker
+```
+
+`update apply` stages the next CLI launch; it does not update an already
+running gateway server. Then confirm the toolchain resolves:
+
+```bash
+dcc-mcp-cli dcc-types
 dcc-mcp-gamemaker doctor --json
 ```
 
-See [`install.md`](install.md) for the full lifecycle, the environment
-variables, and what each failure code means.
+See [`install.md`](install.md) for the full lifecycle, environment variables,
+and failure codes. Installing the Python package with `pip` is a development
+fallback for contributors working from source, not the standard agent path.
 
 ## Pointing at a project
 
@@ -109,7 +132,9 @@ dcc-mcp-cli describe <tool-slug>
 dcc-mcp-cli call <tool-slug> --json '{"key":"value"}'
 ```
 
-## Development
+## Development fallback
+
+Contributors working from a source checkout can use the Python package path:
 
 ```bash
 python -m pip install -e ".[test]"          # editable install with the test extra

@@ -42,17 +42,51 @@ node --version   # must print v24 or newer
 
 ## Agent quick path
 
-```bash
-python -m pip install dcc-mcp-gamemaker
-npm install -g @gamemaker/gm-cli
+Shell-capable agents should install the official CLI, install this adapter
+from its marketplace, and install the vendor CLI:
 
+```bash
+# Linux/macOS
+curl -fsSL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.sh | sh
+
+# Windows PowerShell
+powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.ps1 | iex"
+```
+
+If the Unix installer's install directory is not already on `PATH`, add the
+`export` line it prints to your shell profile. On Windows, open a new terminal
+so the user `PATH` update from the installer takes effect before continuing.
+
+Install this adapter through its marketplace and the vendor CLI:
+
+```bash
+dcc-mcp-cli marketplace add dcc-mcp/dcc-mcp-gamemaker
+dcc-mcp-cli marketplace install dcc-mcp-gamemaker
+npm install -g @gamemaker/gm-cli
+```
+
+Point the adapter at a project. Use the shell that matches your platform:
+
+```bash
+# Linux/macOS
 export DCC_MCP_GAMEMAKER_PROJECT=/path/to/Game/Game.yyp
+
+# Windows PowerShell
+$env:DCC_MCP_GAMEMAKER_PROJECT = "<path-to>\Game\Game.yyp"
+```
+
+Then verify:
+
+```bash
 dcc-mcp-gamemaker doctor --json
 ```
 
 An exit code of `0` with `"status": "ok"` means the adapter is directly usable.
 
-## Manual path
+## Development fallback
+
+The manual Python package path is for contributors and local source checks,
+not the standard agent installation path.
 
 1. Install Node.js 24 or newer (see above).
 2. Install the vendor CLI:
@@ -112,16 +146,44 @@ Preflight runs cheapest-first: configuration, then core, then Node, then
 
 ## Upgrade
 
+For the standard marketplace install, update the installed package and the CLI:
+
+```bash
+dcc-mcp-cli update check
+dcc-mcp-cli update apply            # takes effect on the next CLI launch
+dcc-mcp-cli marketplace update dcc-mcp-gamemaker
+```
+
+For a development source install, upgrade the Python package instead:
+
 ```bash
 python -m pip install --upgrade dcc-mcp-gamemaker
+```
+
+In both cases, refresh the vendor CLI and verify:
+
+```bash
 npm install -g @gamemaker/gm-cli
 dcc-mcp-gamemaker verify --json
 ```
 
 ## Uninstall
 
+Remove the marketplace-installed adapter:
+
+```bash
+dcc-mcp-cli marketplace uninstall dcc-mcp-gamemaker
+```
+
+For a development source install, remove the Python package instead:
+
 ```bash
 python -m pip uninstall dcc-mcp-gamemaker
+```
+
+Then remove the vendor CLI only if nothing else needs it:
+
+```bash
 npm uninstall -g @gamemaker/gm-cli   # only if nothing else needs it
 ```
 
