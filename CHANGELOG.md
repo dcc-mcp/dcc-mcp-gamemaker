@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.2](https://github.com/dcc-mcp/dcc-mcp-gamemaker/compare/v0.1.1...v0.1.2) (2026-12-18)
+
+
+### Documentation
+
+* clarify implementation and native validation evidence ([#2](https://github.com/dcc-mcp/dcc-mcp-gamemaker/issues/2)) ([1dbcc20](https://github.com/dcc-mcp/dcc-mcp-gamemaker/commit/1dbcc20e546794de5725aee7da9d4cdcd4ed911a))
+* standardize CLI path and Core baseline ([#4](https://github.com/dcc-mcp/dcc-mcp-gamemaker/issues/4)) ([7371e94](https://github.com/dcc-mcp/dcc-mcp-gamemaker/commit/7371e94883ea501b89587fbefe963d22833853dd))
+
 ## [0.1.1](https://github.com/dcc-mcp/dcc-mcp-gamemaker/compare/v0.1.0...v0.1.1) (2026-12-06)
 
 
