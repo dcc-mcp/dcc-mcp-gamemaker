@@ -71,6 +71,10 @@ curl -fsSL https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/i
 powershell -ExecutionPolicy Bypass -c "irm https://raw.githubusercontent.com/dcc-mcp/dcc-mcp-core/main/scripts/install-cli.ps1 | iex"
 ```
 
+If the Unix installer's install directory is not already on `PATH`, add the
+`export` line it prints to your shell profile. On Windows, open a new terminal
+so the user `PATH` update from the installer takes effect before continuing.
+
 Keep the CLI current and install this adapter through its marketplace:
 
 ```bash

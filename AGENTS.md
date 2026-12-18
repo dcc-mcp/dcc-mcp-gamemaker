@@ -12,7 +12,7 @@ Use the repository's `justfile` and pinned VX toolchain, then the commands CI
 runs:
 
 ```bash
-just toolchain-ci
+vx just@1.58 toolchain-ci
 python -m pip install -e ".[test]"          # editable install with the test extra
 python -m pytest -m "not gamemaker"         # host-free suite (default local run)
 python -m pytest tests/test_doctor.py -q    # Install SOP contract smoke
