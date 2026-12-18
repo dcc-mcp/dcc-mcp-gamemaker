@@ -13,8 +13,8 @@ what that tool prints.
 ## Status
 
 The adapter is implemented in source. Default CI runs host-free unit tests, lint
-and package checks. As of October 25, 2026, this repository lists no GitHub
-release.
+and package checks. GitHub releases are the authoritative published-version
+record for this repository.
 
 The real-project test is opt-in and requires `gm-cli` plus an explicitly configured
 GameMaker project. No native acceptance record is committed in this repository,
