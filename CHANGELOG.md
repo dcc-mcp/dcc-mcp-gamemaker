@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.3](https://github.com/dcc-mcp/dcc-mcp-gamemaker/compare/v0.1.2...v0.1.3) (2026-12-29)
+
+
+### Bug Fixes
+
+* **ci:** update vx-just-toolchain reusable workflow to vx-org/vx ([#9](https://github.com/dcc-mcp/dcc-mcp-gamemaker/issues/9)) ([7a1e589](https://github.com/dcc-mcp/dcc-mcp-gamemaker/commit/7a1e58912a8ce52db875663983cd95ecd6894317))
+
 ## [0.1.2](https://github.com/dcc-mcp/dcc-mcp-gamemaker/compare/v0.1.1...v0.1.2) (2026-12-18)
 
 
